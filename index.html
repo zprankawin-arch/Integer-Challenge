@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Integer Challenge | Grade 8 Math Game</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Noto+Sans+Thai:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <div class="bg-glow bg-glow-1" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow-2" aria-hidden="true"></div>
+  <div id="math-bg" aria-hidden="true"></div>
+
+  <header class="top-bar">
+    <button class="brand-btn" data-nav="home">
+      <span class="logo-icon">±</span>
+      <span class="logo-text">INTEGER CHALLENGE</span>
+    </button>
+
+    <nav class="nav-pills">
+      <button class="nav-btn active" data-nav="home" data-i18n="nav_home">Home</button>
+      <button class="nav-btn" data-nav="intro" data-i18n="nav_learn">Learn</button>
+      <button class="nav-btn" data-nav="shop" data-i18n="nav_shop">Shop</button>
+      <button class="nav-btn" data-nav="achievements" data-i18n="nav_trophies">Trophies</button>
+      <button class="nav-btn" data-nav="stats" data-i18n="nav_stats">Stats</button>
+      <button class="nav-btn" data-nav="profile" data-i18n="nav_profile">Profile</button>
+      <button class="nav-btn" data-nav="settings" title="Settings">⚙️</button>
+    </nav>
+
+    <div class="hud-badges">
+      <button type="button" id="quick-lang-btn" class="badge lang-badge" title="Switch Language / เปลี่ยนภาษา">🌐 EN</button>
+      <div class="badge coin-badge" title="Coins">🪙 <span id="hud-coins">0</span></div>
+      <div class="badge level-badge" title="Player Level">⚡ <span data-i18n="hud_lvl">Lvl</span> <span id="hud-level">1</span></div>
+    </div>
+  </header>
+
+  <main class="app-container">
+    <!-- 1. HOME -->
+    <section id="sec-home" class="view active">
+      <div class="hero-card">
+        <span class="grade-tag" data-i18n="grade_tag">GRADE 8 • MATHAYOM 2</span>
+        <h1 class="gradient-title" data-i18n="hero_title">Master Positive &amp; Negative Numbers</h1>
+        <p class="subtitle" data-i18n="hero_subtitle">Sharpen your integer addition and subtraction skills through fast-paced challenges, unlock trophies, and level up!</p>
+
+        <div class="player-banner">
+          <div>
+            <small data-i18n="welcome_back">WELCOME BACK</small>
+            <h3 id="home-player-name">Math Explorer</h3>
+          </div>
+          <div class="xp-mini">
+            <div class="xp-labels">
+              <span><span data-i18n="level_word">Level</span> <strong id="home-level">1</strong></span>
+              <span><span id="home-xp">0</span> / <span id="home-xp-next">100</span> XP</span>
+            </div>
+            <div class="progress-track">
+              <div id="home-xp-bar" class="progress-fill" style="width: 0%"></div>
+            </div>
+          </div>
+        </div>
+
+        <div id="home-boost-banner" class="boost-pill hidden">⚡ 2× XP Boost Ready</div>
+
+        <div class="hero-actions">
+          <button class="btn btn-primary btn-lg" data-nav="difficulty" data-i18n="btn_play">▶ PLAY NOW</button>
+          <button class="btn btn-secondary btn-lg" data-nav="intro" data-i18n="btn_howto">📘 HOW TO PLAY</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. INTRODUCTION -->
+    <section id="sec-intro" class="view">
+      <div class="section-header">
+        <button class="btn btn-ghost" data-nav="home" data-i18n="btn_back">← Back</button>
+        <h2 data-i18n="intro_heading">Integer Rules &amp; Guide</h2>
+      </div>
+
+      <div class="grid-2">
+        <div class="card card-glow-cyan">
+          <h3 data-i18n="intro_what_title">What Are Integers?</h3>
+          <p data-i18n="intro_what_desc">Integers are whole numbers (no fractions or decimals) that can be positive, negative, or zero.</p>
+          <div class="number-line-box">
+            <span>-4</span><span>-3</span><span>-2</span><span>-1</span>
+            <span class="zero-node">0</span>
+            <span class="pos-node">+1</span><span class="pos-node">+2</span><span class="pos-node">+3</span><span class="pos-node">+4</span>
+          </div>
+          <ul class="rule-list">
+            <li data-i18n-html="intro_pos"><strong class="text-pos">Positive (+):</strong> Numbers greater than zero (right of 0).</li>
+            <li data-i18n-html="intro_zero"><strong class="text-zero">Zero (0):</strong> Neither positive nor negative.</li>
+            <li data-i18n-html="intro_neg"><strong class="text-neg">Negative (-):</strong> Numbers less than zero (left of 0).</li>
+          </ul>
+        </div>
+
+        <div class="card card-glow-purple">
+          <h3 data-i18n="intro_rules_title">Addition &amp; Subtraction Rules</h3>
+          <div class="rule-block">
+            <h4 data-i18n="rule1_title">1. Adding Same Signs</h4>
+            <p data-i18n="rule1_desc">Add the values and keep the sign.</p>
+            <code>(-7) + (-4) = -11</code>
+          </div>
+          <div class="rule-block">
+            <h4 data-i18n="rule2_title">2. Adding Different Signs</h4>
+            <p data-i18n="rule2_desc">Subtract the smaller value from the larger value, and keep the sign of the larger number.</p>
+            <code>15 + (-20) = -5</code>
+          </div>
+          <div class="rule-block">
+            <h4 data-i18n="rule3_title">3. Subtracting a Negative</h4>
+            <p data-i18n="rule3_desc">Two minus signs together turn into addition!</p>
+            <code>(-6) - (-9) → (-6) + 9 = 3</code>
+          </div>
+        </div>
+      </div>
+
+      <div class="center-cta">
+        <button class="btn btn-primary" data-nav="difficulty" data-i18n="btn_ready_diff">Ready? Choose Difficulty →</button>
+      </div>
+    </section>
+
+    <!-- 3. DIFFICULTY -->
+    <section id="sec-difficulty" class="view">
+      <div class="section-header">
+        <button class="btn btn-ghost" data-nav="home" data-i18n="btn_back">← Back</button>
+        <h2 data-i18n="diff_heading">Select Difficulty</h2>
+      </div>
+
+      <div class="grid-4">
+        <div class="diff-card diff-easy" data-diff="easy">
+          <span class="diff-tag" data-i18n="diff_easy_tag">WARM UP</span>
+          <h3 data-i18n="diff_easy_title">Easy</h3>
+          <p class="range-text">-10 to 10</p>
+          <p data-i18n="diff_easy_desc">Great for building speed and sign confidence.</p>
+          <button class="btn btn-easy full-width" data-i18n="diff_easy_btn">Start Easy</button>
+        </div>
+
+        <div class="diff-card diff-medium" data-diff="medium">
+          <span class="diff-tag" data-i18n="diff_med_tag">STANDARD</span>
+          <h3 data-i18n="diff_med_title">Medium</h3>
+          <p class="range-text">-25 to 25</p>
+          <p data-i18n="diff_med_desc">Two-digit integers with mixed signs.</p>
+          <button class="btn btn-medium full-width" data-i18n="diff_med_btn">Start Medium</button>
+        </div>
+
+        <div class="diff-card diff-hard" data-diff="hard">
+          <span class="diff-tag" data-i18n="diff_hard_tag">CHALLENGE</span>
+          <h3 data-i18n="diff_hard_title">Hard</h3>
+          <p class="range-text">-100 to 100</p>
+          <p data-i18n="diff_hard_desc">Large integers requiring sharp mental math.</p>
+          <button class="btn btn-hard full-width" data-i18n="diff_hard_btn">Start Hard</button>
+        </div>
+
+        <div class="diff-card diff-mixed" data-diff="mixed">
+          <span class="diff-tag" data-i18n="diff_mix_tag">ALL-STAR</span>
+          <h3 data-i18n="diff_mix_title">Mixed</h3>
+          <p class="range-text" data-i18n="diff_mix_range">Random Ranges</p>
+          <p data-i18n="diff_mix_desc">Unpredictable mix from Easy, Medium, and Hard.</p>
+          <button class="btn btn-mixed full-width" data-i18n="diff_mix_btn">Start Mixed</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. QUIZ -->
+    <section id="sec-quiz" class="view">
+      <div class="quiz-top-bar">
+        <button id="btn-quit-quiz" class="btn btn-ghost" data-i18n="btn_end_run">✕ End Run</button>
+        <div class="quiz-pills">
+          <span class="q-pill">Q#<strong id="q-number">1</strong></span>
+          <span class="q-pill"><span data-i18n="pill_score">Score</span>: <strong id="q-score">0</strong></span>
+          <span class="q-pill">🔥 <span data-i18n="pill_streak">Streak</span>: <strong id="q-streak">0</strong></span>
+          <span class="q-pill">🪙 <strong id="q-coins">0</strong></span>
+          <span id="pill-shield" class="q-pill pill-shield hidden">🛡️ <span data-i18n="pill_shield_on">Shield Active</span></span>
+          <span id="pill-2x" class="q-pill pill-boost hidden">⚡ 2× XP</span>
+        </div>
+      </div>
+
+      <div class="timer-wrapper">
+        <div class="timer-header">
+          <span><span data-i18n="mode_label">Mode</span>: <strong id="q-mode-label">Easy</strong></span>
+          <span id="timer-text" class="timer-val">30s</span>
+        </div>
+        <div class="progress-track timer-track">
+          <div id="timer-bar" class="progress-fill timer-fill" style="width: 100%"></div>
+        </div>
+      </div>
+
+      <div class="question-card">
+        <div id="question-display" class="equation-text">5 + (-3) = ?</div>
+        <div id="hint-banner" class="hint-banner hidden"></div>
+        <div id="choices-grid" class="choices-grid"></div>
+
+        <div class="quiz-footer">
+          <div class="hint-actions">
+            <button id="btn-use-clue" class="btn btn-hint" title="Use Strategy Clue">
+              💡 <span data-i18n="use_clue">Strategy Hint</span> (<span id="inv-clue">0</span>)
+            </button>
+            <button id="btn-use-5050" class="btn btn-hint" title="Remove 2 Wrong Options">
+              ✂️ <span data-i18n="use_5050">50/50 Hint</span> (<span id="inv-5050">0</span>)
+            </button>
+            <button id="btn-use-freeze" class="btn btn-hint btn-hint-cyan" title="Add 15 Seconds">
+              ❄️ <span data-i18n="use_freeze">+15s Freeze</span> (<span id="inv-freeze">0</span>)
+            </button>
+          </div>
+
+          <div id="feedback-msg" class="feedback-msg"></div>
+          <button id="btn-next-q" class="btn btn-primary hidden" data-i18n="btn_next_q">Next Question →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. RESULTS -->
+    <section id="sec-results" class="view">
+      <div class="results-card">
+        <span class="grade-tag" data-i18n="res_tag">SESSION COMPLETE</span>
+        <h2 data-i18n="res_heading">Run Summary</h2>
+
+        <div class="results-grid">
+          <div class="stat-box">
+            <small data-i18n="res_score">FINAL SCORE</small>
+            <div id="res-score" class="stat-big text-accent">0</div>
+          </div>
+          <div class="stat-box">
+            <small data-i18n="res_correct">CORRECT</small>
+            <div id="res-correct" class="stat-big text-pos">0</div>
+          </div>
+          <div class="stat-box">
+            <small data-i18n="res_incorrect">INCORRECT</small>
+            <div id="res-incorrect" class="stat-big text-neg">0</div>
+          </div>
+          <div class="stat-box">
+            <small data-i18n="res_best">BEST SCORE EVER</small>
+            <div id="res-best" class="stat-big text-gold">0</div>
+          </div>
+        </div>
+
+        <p id="res-coins-earned" class="coins-summary">+0 Coins &amp; +0 XP earned this run!</p>
+
+        <div class="hero-actions">
+          <button id="btn-restart-run" class="btn btn-primary" data-i18n="btn_play_again">↻ Play Again</button>
+          <button class="btn btn-secondary" data-nav="difficulty" data-i18n="btn_change_diff">Change Difficulty</button>
+          <button class="btn btn-ghost" data-nav="home" data-i18n="btn_home">🏠 Home</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. SETTINGS -->
+    <section id="sec-settings" class="view">
+      <div class="section-header">
+        <button class="btn btn-ghost" data-nav="home" data-i18n="btn_back">← Back</button>
+        <h2 data-i18n="set_heading">Settings</h2>
+      </div>
+
+      <div class="card narrow-card">
+        <div class="setting-row">
+          <div>
+            <h4 data-i18n="set_lang_title">Language / ภาษา</h4>
+            <p data-i18n="set_lang_desc">Switch interface language between English and Thai.</p>
+          </div>
+          <div class="lang-toggle-group" role="group" aria-label="Language">
+            <button type="button" id="btn-lang-en" class="lang-opt active">English</button>
+            <button type="button" id="btn-lang-th" class="lang-opt">ไทย</button>
+          </div>
+        </div>
+
+        <div class="setting-row">
+          <div>
+            <h4 data-i18n="set_name_title">Player Name</h4>
+            <p data-i18n="set_name_desc">Displayed on your profile and home screen.</p>
+          </div>
+          <div class="inline-form">
+            <input type="text" id="input-player-name" maxlength="18" placeholder="Math Explorer" />
+            <button id="btn-save-name" class="btn btn-primary" data-i18n="btn_save">Save</button>
+          </div>
+        </div>
+
+        <div class="setting-row">
+          <div>
+            <h4 data-i18n="set_sfx_title">Sound Effects (SFX)</h4>
+            <p data-i18n="set_sfx_desc">Chimes for correct answers, buzzers, and clicks.</p>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="toggle-sfx" checked />
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div class="setting-row">
+          <div>
+            <h4 data-i18n="set_music_title">Background Ambient Synth</h4>
+            <p data-i18n="set_music_desc">Soft focus loop while playing.</p>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="toggle-music" />
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div class="setting-row">
+          <div>
+            <h4 data-i18n="set_bg_title">Floating Math Background</h4>
+            <p data-i18n="set_bg_desc">Animate mathematical symbols behind cards.</p>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="toggle-bg-anim" checked />
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div class="setting-row danger-zone">
+          <div>
+            <h4 data-i18n="set_reset_title">Reset All Progress</h4>
+            <p data-i18n="set_reset_desc">Clear coins, XP, trophies, and statistics.</p>
+          </div>
+          <button id="btn-reset-data" class="btn btn-danger" data-i18n="btn_reset">Reset Data</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. SHOP -->
+    <section id="sec-shop" class="view">
+      <div class="section-header">
+        <button class="btn btn-ghost" data-nav="home" data-i18n="btn_back">← Back</button>
+        <h2 data-i18n="shop_heading">Item &amp; Power-Up Shop</h2>
+        <div class="badge coin-badge"><span data-i18n="shop_balance">Your Balance</span>: 🪙 <span id="shop-coins">0</span></div>
+      </div>
+
+      <p class="section-desc" data-i18n="shop_desc">Spend your earned coins on hints, time freezes, streak shields, and XP boosters!</p>
+
+      <div class="grid-3">
+        <div class="card shop-card shop-gold">
+          <div class="shop-icon">💡</div>
+          <h3 data-i18n="item_clue_title">Strategy Clue</h3>
+          <p data-i18n="item_clue_desc">Reveals a step-by-step sign or number-line rule tailored to the current equation.</p>
+          <div class="shop-meta">
+            <span><span data-i18n="shop_owned">Owned</span>: <strong id="shop-owned-clue">0</strong></span>
+            <span class="price-tag">🪙 15</span>
+          </div>
+          <button id="buy-clue" class="btn btn-primary full-width" data-i18n="buy_clue">Buy Strategy Clue</button>
+        </div>
+
+        <div class="card shop-card shop-purple">
+          <div class="shop-icon">✂️</div>
+          <h3 data-i18n="item_5050_title">50/50 Eliminator</h3>
+          <p data-i18n="item_5050_desc">Removes two incorrect distractor choices so you can compare the remaining two integers.</p>
+          <div class="shop-meta">
+            <span><span data-i18n="shop_owned">Owned</span>: <strong id="shop-owned-5050">0</strong></span>
+            <span class="price-tag">🪙 25</span>
+          </div>
+          <button id="buy-5050" class="btn btn-primary full-width" data-i18n="buy_5050">Buy 50/50</button>
+        </div>
+
+        <div class="card shop-card shop-cyan">
+          <div class="shop-icon">❄️</div>
+          <h3 data-i18n="item_freeze_title">Time Freeze (+15s)</h3>
+          <p data-i18n="item_freeze_desc">Adds 15 extra seconds to the question timer when you need more time to calculate.</p>
+          <div class="shop-meta">
+            <span><span data-i18n="shop_owned">Owned</span>: <strong id="shop-owned-freeze">0</strong></span>
+            <span class="price-tag">🪙 20</span>
+          </div>
+          <button id="buy-freeze" class="btn btn-medium full-width" data-i18n="buy_freeze">Buy Time Freeze</button>
+        </div>
+
+        <div class="card shop-card shop-emerald">
+          <div class="shop-icon">🛡️</div>
+          <h3 data-i18n="item_shield_title">Streak Shield</h3>
+          <p data-i18n="item_shield_desc">Automatically protects your streak once per run if you miss a question or run out of time.</p>
+          <div class="shop-meta">
+            <span><span data-i18n="shop_owned">Owned</span>: <strong id="shop-owned-shield">0</strong></span>
+            <span class="price-tag">🪙 35</span>
+          </div>
+          <button id="buy-shield" class="btn btn-easy full-width" data-i18n="buy_shield">Buy Streak Shield</button>
+        </div>
+
+        <div class="card shop-card shop-pink">
+          <div class="shop-icon">⚡</div>
+          <h3 data-i18n="item_2x_title">2× XP Booster</h3>
+          <p data-i18n="item_2x_desc">Doubles all XP earned during your entire next quiz run to help you rank up twice as fast!</p>
+          <div class="shop-meta">
+            <span><span data-i18n="shop_queued">Queued Runs</span>: <strong id="shop-owned-2x">0</strong></span>
+            <span class="price-tag">🪙 40</span>
+          </div>
+          <button id="buy-2x" class="btn btn-hard full-width" data-i18n="buy_2x">Buy 2× XP Boost</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. ACHIEVEMENTS -->
+    <section id="sec-achievements" class="view">
+      <div class="section-header">
+        <button class="btn btn-ghost" data-nav="home" data-i18n="btn_back">← Back</button>
+        <h2 data-i18n="ach_heading">Achievements</h2>
+      </div>
+      <div id="achievements-grid" class="grid-3"></div>
+    </section>
+
+    <!-- 9. STATISTICS -->
+    <section id="sec-stats" class="view">
+      <div class="section-header">
+        <button class="btn btn-ghost" data-nav="home" data-i18n="btn_back">← Back</button>
+        <h2 data-i18n="stats_heading">Player Statistics</h2>
+      </div>
+
+      <div class="grid-3">
+        <div class="card stat-card">
+          <small data-i18n="st_total">TOTAL ANSWERED</small>
+          <div id="st-total" class="stat-big">0</div>
+        </div>
+        <div class="card stat-card">
+          <small data-i18n="st_correct">CORRECT ANSWERS</small>
+          <div id="st-correct" class="stat-big text-pos">0</div>
+        </div>
+        <div class="card stat-card">
+          <small data-i18n="st_incorrect">INCORRECT ANSWERS</small>
+          <div id="st-incorrect" class="stat-big text-neg">0</div>
+        </div>
+        <div class="card stat-card">
+          <small data-i18n="st_accuracy">ACCURACY</small>
+          <div id="st-accuracy" class="stat-big text-accent">0%</div>
+        </div>
+        <div class="card stat-card">
+          <small data-i18n="st_streak">BEST STREAK</small>
+          <div id="st-streak" class="stat-big text-gold">0</div>
+        </div>
+        <div class="card stat-card">
+          <small data-i18n="st_coins">TOTAL COINS EARNED</small>
+          <div id="st-coins" class="stat-big text-gold">0</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. PROFILE -->
+    <section id="sec-profile" class="view">
+      <div class="section-header">
+        <button class="btn btn-ghost" data-nav="home" data-i18n="btn_back">← Back</button>
+        <h2 data-i18n="prof_heading">Player Profile</h2>
+      </div>
+
+      <div class="card narrow-card profile-card">
+        <div class="avatar-circle">🧮</div>
+        <h2 id="prof-name">Math Explorer</h2>
+        <p class="rank-label" id="prof-rank">Novice Calculator</p>
+
+        <div class="xp-box">
+          <div class="xp-labels">
+            <span><span data-i18n="level_word">Level</span> <strong id="prof-level">1</strong></span>
+            <span><span id="prof-xp">0</span> / <span id="prof-xp-next">100</span> XP</span>
+          </div>
+          <div class="progress-track">
+            <div id="prof-xp-bar" class="progress-fill" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <div class="profile-summary">
+          <div><span data-i18n="prof_coins">Current Coins</span><strong id="prof-coins">0</strong></div>
+          <div><span data-i18n="prof_best">Best Run Score</span><strong id="prof-best-score">0</strong></div>
+          <div><span data-i18n="prof_trophies">Trophies Unlocked</span><strong id="prof-trophies">0 / 6</strong></div>
+          <div><span data-i18n="prof_accuracy">Overall Accuracy</span><strong id="prof-accuracy">0%</strong></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast"></div>
+  <script src="script.js"></script>
+</body>
+</html>
